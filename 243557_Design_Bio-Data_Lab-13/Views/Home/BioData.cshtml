@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Student Bio Data Demo";
+}
+
+<style>
+    :root {
+        --au-blue: #003366;
+        --au-accent: #00a8e8;
+    }
+
+    .bio-card {
+        background: white;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-top: 30px;
+    }
+
+    .bio-header {
+        background: var(--au-blue);
+        padding: 30px;
+        color: white;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 2.5rem;
+        border: 2px solid white;
+    }
+
+    .bio-table th {
+        color: var(--au-blue);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        width: 40%;
+        background-color: #f8f9fa !important;
+    }
+
+    .bio-table td {
+        color: #444;
+        font-weight: 500;
+    }
+
+    .badge-cgpa {
+        background-color: #28a745;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="bio-card">
+            <div class="bio-header text-center">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="mb-0 fw-bold">Academic Profile Demo</h3>
+                <p class="small text-info mb-0">Static Demonstration View</p>
+            </div>
+
+            <div class="card-body p-4">
+                <table class="table table-hover bio-table mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-id-badge me-2 text-info"></i>Full Name</th>
+                            <td class="px-4">Ali Raza</td>
+                        </tr>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-users me-2 text-info"></i>Father Name</th>
+                            <td class="px-4">Raza Ahmed</td>
+                        </tr>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-map-marker-alt me-2 text-info"></i>Address</th>
+                            <td class="px-4">Multan, Pakistan</td>
+                        </tr>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-graduation-cap me-2 text-info"></i>Degree</th>
+                            <td class="px-4">BS Computer Science</td>
+                        </tr>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-calendar-alt me-2 text-info"></i>Semester</th>
+                            <td class="px-4">4th Semester</td>
+                        </tr>
+                        <tr>
+                            <th class="align-middle px-4"><i class="fas fa-chart-line me-2 text-info"></i>Current CGPA</th>
+                            <td class="px-4"><span class="badge-cgpa">3.50</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer bg-white border-0 text-center pb-4">
+                <a asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill px-4">
+                    <i class="fas fa-home me-2"></i>Return to Portal Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+﻿@model _243557_Design_Bio_Data_Lab_13.Models.Student
+
+@{
+    ViewData["Title"] = "Update Student Profile";
+}
+
+<style>
+    :root {
+        --au-blue: #003366;
+        --au-edit-gold: #f39c12;
+    }
+
+    .edit-card {
+        background: white;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        padding: 40px;
+        margin-top: 30px;
+        border-top: 6px solid var(--au-edit-gold);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--au-blue);
+        margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #dee2e6;
+        transition: 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: var(--au-edit-gold);
+            box-shadow: 0 0 0 0.25rem rgba(243, 156, 18, 0.15);
+        }
+
+    .input-group-text {
+        background-color: #fff9f0;
+        border-radius: 10px 0 0 10px;
+        border-right: none;
+        color: var(--au-edit-gold);
+    }
+
+    .form-control {
+        border-left: none;
+    }
+
+    .btn-update {
+        background: var(--au-edit-gold);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+        .btn-update:hover {
+            background: #e67e22;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .badge-id {
+        background: #fdf2e2;
+        color: #d35400;
+        font-family: monospace;
+        padding: 5px 15px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="edit-card">
+            <div class="text-center mb-5">
+                <i class="fas fa-user-edit fa-3x text-warning mb-3"></i>
+                <h2 class="fw-bold" style="color: var(--au-blue);">Update Profile</h2>
+                <div class="mt-2">
+                    <span class="text-muted">Modifying Student System ID:</span>
+                    <span class="badge-id">#@Model.Id</span>
+                </div>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <label asp-for="Name" class="form-label">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input asp-for="Email" type="email" class="form-control" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <label asp-for="Department" class="form-label">Department</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                            <select asp-for="Department" class="form-select">
+                                <option value="">-- Select --</option>
+                                <option>Computer Science</option>
+                                <option>Electrical Engineering</option>
+                                <option>Mechanical Engineering</option>
+                                <option>Business Administration</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="Department" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <label asp-for="RegistrationNumber" class="form-label">Registration No.</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                            <input asp-for="RegistrationNumber" class="form-control" />
+                        </div>
+                        <span asp-validation-for="RegistrationNumber" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-update shadow-sm">
+                        <i class="fas fa-save me-2"></i> Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-light text-muted fw-bold border-0">
+                        Cancel & Return
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

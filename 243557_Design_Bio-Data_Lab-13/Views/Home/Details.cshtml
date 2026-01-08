@@ -1,0 +1,119 @@
+﻿@model _243557_Design_Bio_Data_Lab_13.Models.Student
+
+@{
+    ViewData["Title"] = "Student Profile Details";
+}
+
+<style>
+    :root {
+        --au-blue: #003366;
+        --au-accent: #00a8e8;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-top: 30px;
+    }
+
+    .profile-header {
+        background: linear-gradient(45deg, var(--au-blue), var(--au-accent));
+        padding: 40px;
+        color: white;
+        text-align: center;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        border: 4px solid rgba(255,255,255,0.3);
+        color: var(--au-blue);
+        font-size: 3rem;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: var(--au-blue);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .btn-action {
+        border-radius: 10px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-edit-profile {
+        background-color: var(--au-accent);
+        color: white;
+        border: none;
+    }
+
+        .btn-edit-profile:hover {
+            background-color: #0086bc;
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-img shadow-sm">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h2 class="mb-1 fw-bold">@Model.Name</h2>
+                <span class="badge bg-light text-primary py-2 px-3">Student ID: #@Model.Id</span>
+            </div>
+
+            <div class="card-body p-5">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-label"><i class="fas fa-envelope me-2"></i>Email Address</div>
+                        <div class="info-value">@Model.Email</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-label"><i class="fas fa-id-card me-2"></i>Registration No.</div>
+                        <div class="info-value text-primary">@Model.RegistrationNumber</div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="info-label"><i class="fas fa-university me-2"></i>Department / Faculty</div>
+                        <div class="info-value">@Model.Department</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a asp-action="Index" class="btn btn-light btn-action text-muted">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Directory
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-edit-profile btn-action">
+                        <i class="fas fa-user-edit me-2"></i>Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
